@@ -19,6 +19,8 @@ image:
 links:
 - name: "Press: The Economist"
   url: "https://www.economist.com/finance-and-economics/2026/12/17/ai-will-redraw-the-boundaries-of-companies"
+- name: "Press: The Washington Post"
+  url: "https://www.washingtonpost.com/business/2026/12/21/hate-buying-car-maybe-ai-can-do-it-you/"
 - name: "Press: Marginal Revolution"
   url: "https://marginalrevolution.com/marginalrevolution/2025/10/will-there-be-a-coasean-singularity.html"
 - name: "Press: MIT Initiative on the Digital Economy"
