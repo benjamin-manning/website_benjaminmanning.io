@@ -17,6 +17,8 @@ image:
   focal_point: Smart
 
 links:
+- name: "Press: The Economist"
+  url: "https://www.economist.com/finance-and-economics/2026/12/17/ai-will-redraw-the-boundaries-of-companies"
 - name: "Press: Marginal Revolution"
   url: "https://marginalrevolution.com/marginalrevolution/2025/10/will-there-be-a-coasean-singularity.html"
 - name: "Press: MIT Initiative on the Digital Economy"
