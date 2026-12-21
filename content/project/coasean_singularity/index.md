@@ -11,7 +11,7 @@ tags:
 date: "2025-07-03T00:00:00Z"
 
 # Optional external URL for project (replaces project detail page).
-external_link: "https://www.nber.org/books-and-chapters/economics-transformative-ai/coasean-singularity-demand-supply-and-market-design-ai-agents"
+external_link: "/files/coasean_singularity.pdf"
 image:
   caption: Photo by rawpixel on Unsplash
   focal_point: Smart
@@ -26,7 +26,7 @@ links:
 - name: "Press: MIT Initiative on the Digital Economy"
   url: "https://ide.mit.edu/insights/how-ai-agents-for-commerce-could-shape-future-markets/"
 url_code: ""
-url_pdf: "https://www.nber.org/books-and-chapters/economics-transformative-ai/coasean-singularity-demand-supply-and-market-design-ai-agents"
+url_pdf: "/files/coasean_singularity.pdf"
 url_slides: ""
 url_video: ""
 
