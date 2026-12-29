@@ -25,7 +25,7 @@ links:
   url: "https://marginalrevolution.com/marginalrevolution/2025/08/monday-assorted-links-522.html"
 - name: "Press: Columbia Business School Insights"
   url: "https://business.columbia.edu/insights/better-ai-doesnt-always-mean-better-outcomes"
-- name: "Press: Maryland Smith"
+- name: "Press: Maryland School of Business"
   url: "https://www.rhsmith.umd.edu/research/prompting-dead"
 url_code: ""
 url_pdf: "https://pubsonline.informs.org/doi/full/10.1287/isre.2025.2029"

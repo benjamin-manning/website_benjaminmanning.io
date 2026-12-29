@@ -22,8 +22,6 @@ image:
 links:
 - name: "Press: Marginal Revolution"
   url: "https://marginalrevolution.com/marginalrevolution/2025/09/pathbreaking-paper-on-ai-simulations-of-human-behavior.html"
-- name: "Press: Zvi Mowshowitz"
-  url: "https://thezvi.substack.com/p/ai-133-america-could-use-more-energy"
 url_code: ""
 url_pdf: "/files/general_social_agents.pdf"
 url_slides: ""
