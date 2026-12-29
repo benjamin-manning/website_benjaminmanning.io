@@ -3,13 +3,14 @@
 \usepackage{pifont}
 \usepackage[latin1] {inputenc}
 % \topmargin -.5in
-\oddsidemargin -.35in      % Reduce left margin
-\evensidemargin -.3in     % Reduce right margin for even pages (if any)
-\textwidth=5.5in 
-\textheight=9.25in 
+\oddsidemargin -.45in      % Reduce left margin
+\evensidemargin -.2in     % Reduce right margin for even pages (if any)
+\textwidth=5.75in 
+\textheight=9.4in 
 \usepackage{hyperref}
 \usepackage[svgnames]{xcolor} 
 \usepackage{fancyhdr}
+\usepackage{enumitem}
 \usepackage{setspace}
 \usepackage[bottom]{footmisc}
 \pagestyle{fancy}
@@ -22,6 +23,9 @@
   urlcolor   =[HTML]{8B0000}
 }
 \linespread{1} 
+
+\newcounter{cvpaper}
+\newcommand{\paperentry}{\stepcounter{cvpaper}\noindent\llap{\arabic{cvpaper}.\enspace}}
 
 \begin{document}
 
@@ -52,7 +56,7 @@ Pangram Research Credits Grant (\$5,000; w/ Alex Moehring) \hfill 2026 \\
 Google Cloud Research Credits Grant (\$5,000; w/ Alex Moehring) \hfill 2026 \\
 Schmidt Sciences AI at Work Award (\$193,325) \hfill 2025 \\
 Emergent Ventures Fast Grant (\$50,000) \hfill 2025 \\
-MIT GenAI Impact Consortium \& OpenAI (\$180,000; w/ John J. Horton) \hfill 2025 \\
+MIT GenAI Impact Consortium \& OpenAI (\$180,000; w/ John Horton) \hfill 2025 \\
 Schmidt Sciences Grant Proposal Award (\$10,000) \hfill 2025 \\
 Emergent Ventures Fast Grant (\$50,000) \hfill 2024 
 
@@ -66,236 +70,162 @@ Kosciuszko Foundation Tuition Scholarship (\$3,500) \hfill 2022 \\
 Kosciuszko Foundation Tuition Scholarship (\$3,000) \hfill 2019 
 
 
-\section{\sc Job Market Paper}
-
-\href{https://benjaminmanning.io/files/general_social_agents.pdf}{\bf General Social Agents}\\
-(\textbf{Benjamin S. Manning}\footnote{Indicates first author or co-first author} \& John J. Horton)\\
-Revise \& Resubmit at \textit{Econometrica}
-\vspace{0.25cm}
-\begin{itemize}
-\item CIST 2026 Best Student Paper Award Runner-up
-\item WISE 2025 Best Paper Award
-\item Extended abstract at \textit{ACM Conference on Economics \& Computation (EC '26)}
-\item Media: \href{https://marginalrevolution.com/marginalrevolution/2025/09/pathbreaking-paper-on-ai-simulations-of-human-behavior.html}{Marginal Revolution}
-\end{itemize}
-\vspace{-0.25cm}
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-Useful social science theories predict behavior across settings. 
-However, applying a theory to make predictions in new settings is challenging: rarely can it be done without ad hoc modifications to account for setting-specific factors.
-We argue that AI agents put in simulations of those novel settings offer an alternative for applying theory, requiring minimal or no modifications.
-We present an approach for building such ``general'' agents that use theory-grounded natural language instructions, existing empirical data, and knowledge acquired by the underlying AI during training.
-To demonstrate the approach in settings where no data from that data-generating process exists---as is often the case in applied prediction problems---we design a heterogeneous population of 883,200 novel games.
-AI agents are constructed using human data from a small set of conceptually related but structurally distinct ``seed'' games.
-In preregistered experiments, on average, agents predict initial human play in a random sample of 1,500 games from the population better than (i) a cognitive hierarchy model, (ii) game-theoretic equilibria, and (iii) out-of-the-box agents.
-For a small set of separate novel games, these simulations predict responses from a new sample of human subjects \emph{better} even than the most plausibly relevant published human data.
-\end{singlespace}
 
 \section{\sc Working Papers}
+\setcounter{cvpaper}{0}
 
-\href{https://www.nber.org/papers/w32381}{\bf Automated Social Science: Language Models as Scientist and Subjects}\\
-(\textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Kehang Zhu\footnotemark[\value{footnote}], \& John J. Horton)\\
-Reject \& Resubmit at \textit{The Quarterly Journal of Economics}
+\paperentry \href{https://benjaminmanning.io/files/general_social_agents.pdf}{\bf General Social Agents} (Job Market paper). \textbf{Benjamin S. Manning}\footnote{Indicates first author or co-first author} \& John Horton.\\
+	Revise \& Resubmit at \textit{Econometrica}.
 \vspace{0.25cm}
-\begin{itemize}
-\item EC '26 Exemplary Paper Award (one of six)
-\item Extended abstract at \textit{ACM Conference on Economics \& Computation (EC '26)}
-\item Media: \href{https://marginalrevolution.com/marginalrevolution/2024/03/its-happening-economic-science-edition.html}{Marginal Revolution}
+\begin{itemize}[label=\ding{226}, itemsep=0pt, parsep=0pt, topsep=0pt]
+\item CIST 2026 Best Student Paper Award Runner-up
+\item WISE 2025 Best Paper Award
+\item Extended abstract \textit{ACM Conference on Economics \& Computation (EC '26)}
 \end{itemize}
 \vspace{-0.25cm}
 
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-We present an approach for automatically generating and testing, \emph{in silico}, social scientific hypotheses.
-This automation is made possible by recent advances in large language models (LLM), but the key feature of the approach is the use of structural causal models. 
-Structural causal models provide a language to state hypotheses, a blueprint for constructing LLM-based agents, an experimental design, and a plan for data analysis.
-The fitted structural causal model becomes an object available for prediction or the planning of follow-on experiments.
-We demonstrate the approach with several scenarios: a negotiation, a bail hearing, a job interview, and an auction.
-In each case, causal relationships are both proposed and tested by the system, finding evidence for some and not others.
-We provide evidence that the insights from these simulations of social interactions are not available to the LLM purely through direct elicitation.
-When given its proposed structural causal model for each scenario, the LLM is good at predicting the signs of estimated effects, but it cannot reliably predict the magnitudes of those estimates.
-In the auction experiment, the \emph{in silico} simulation results closely match the predictions of auction theory, but elicited predictions of the clearing prices from the LLM are inaccurate.
-However, the LLM's predictions are dramatically improved if the model can condition on the fitted structural causal model.
-In short, the LLM knows more than it can (immediately) tell. 
-\end{singlespace}
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%Useful social science theories predict behavior across settings. However, applying a theory to make predictions in new settings is challenging: rarely can it be done without ad hoc modifications to account for setting-specific factors. We argue that AI agents put in simulations of those novel settings offer an alternative for applying theory, requiring minimal or no modifications. We present an approach for building such ``general'' agents that use theory-grounded natural language instructions, existing empirical data, and knowledge acquired by the underlying AI during training. To demonstrate the approach in settings where no data from that data-generating process exists---as is often the case in applied prediction problems---we design a heterogeneous population of 883,200 novel games. AI agents are constructed using human data from a small set of conceptually related but structurally distinct ``seed'' games. In preregistered experiments, on average, agents predict initial human play in a random sample of 1,500 games from the population better than (i) a cognitive hierarchy model, (ii) game-theoretic equilibria, and (iii) out-of-the-box agents. For a small set of separate novel games, these simulations predict responses from a new sample of human subjects \emph{better} even than the most plausibly relevant published human data.
+%\end{singlespace}
 
 
-\href{https://arxiv.org/abs/2608.18265}{\bf Modeling Human Behavior with Type Vectors Using AI}\\
-(Matthew O. Jackson\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Yutong Xie\footnotemark[\value{footnote}], Walter Yuan, \& Qiaozhu Mei)\\
+\paperentry \href{https://www.nber.org/papers/w32381}{\bf Automated Social Science: Language Models as Scientist and Subjects}. \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Kehang Zhu\footnotemark[\value{footnote}], \& John Horton.\\
+	Reject \& Resubmit at \textit{The Quarterly Journal of Economics}.
+\vspace{0.25cm}
+\begin{itemize}[label=\ding{226}, itemsep=0pt, parsep=0pt, topsep=0pt]
+\item EC '26 Exemplary Paper Award
+\item Extended abstract \textit{ACM Conference on Economics \& Computation (EC '26)}
+\end{itemize}
+\vspace{-0.25cm}
+
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%We present an approach for automatically generating and testing, \emph{in silico}, social scientific hypotheses. This automation is made possible by recent advances in large language models (LLM), but the key feature of the approach is the use of structural causal models.  Structural causal models provide a language to state hypotheses, a blueprint for constructing LLM-based agents, an experimental design, and a plan for data analysis. The fitted structural causal model becomes an object available for prediction or the planning of follow-on experiments. We demonstrate the approach with several scenarios: a negotiation, a bail hearing, a job interview, and an auction. In each case, causal relationships are both proposed and tested by the system, finding evidence for some and not others. We provide evidence that the insights from these simulations of social interactions are not available to the LLM purely through direct elicitation. When given its proposed structural causal model for each scenario, the LLM is good at predicting the signs of estimated effects, but it cannot reliably predict the magnitudes of those estimates. In the auction experiment, the \emph{in silico} simulation results closely match the predictions of auction theory, but elicited predictions of the clearing prices from the LLM are inaccurate. However, the LLM's predictions are dramatically improved if the model can condition on the fitted structural causal model. In short, the LLM knows more than it can (immediately) tell. 
+%\end{singlespace}
+
+
+\paperentry \href{https://arxiv.org/abs/2608.18265}{\bf Modeling Human Behavior with Type Vectors Using AI}. Matthew Jackson\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Yutong Xie\footnotemark[\value{footnote}], Walter Yuan, \& Qiaozhu Mei.\\
+	\textit{Under Review}
+%
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%We introduce a general, easy-to-implement AI-based modeling technique for analyzing human behavior. This new class of models, unlike existing modeling techniques, combines the flexibility and interpretability of natural language with a simple mathematical structure that can be fitted to data and easily analyzed. We assign a large language model a vector of trait intensities---a type vector---and then ask it to choose actions across settings in which we observe human choices. For instance, the type vector $(2,4)$ could correspond to ``You are a player characterized by the following profile: Altruism: 2 out of 5, Risk Aversion: 4 out of 5,'' after which it is asked to make choices. We can then vary the traits (e.g., Altruism, Fairness, Trust, $\dots$) and values (e.g., 1--5) to minimize distance to human choices. We illustrate the method by applying it to model 119,147 decisions made by 78,657 subjects from more than 35 countries across 10 classic economic game roles. We find that human behavior can be closely matched using three dimensions: Risk Aversion, Strategic Sophistication, and Trust. The type vectors needed to fit individuals across games cluster into fewer than a dozen groups, with substantial variation in fit across subjects. Furthermore, the individual type vectors can predict behavior in held-out games with different rules and available actions. This provides further evidence that human behavior across diverse settings can be captured by low-dimensional, interpretable models. The method's easy generalizability opens the possibility of building and testing parsimonious models of human behavior across any setting describable in natural language.
+%\end{singlespace}
+
+\paperentry {\bf Self-Supervised Preference Learning for Multimodal Foundation Models}. Akshata Tiwari\footnotemark[\value{footnote}], Jillian Ross, \textbf{Benjamin S. Manning}, \& Andrew Lo.\\
 \textit{Under Review}
 
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-We introduce a general, easy-to-implement AI-based modeling technique for analyzing human behavior.
-This new class of models, unlike existing modeling techniques, combines the flexibility and interpretability of natural language with a simple mathematical structure that can be fitted to data and easily analyzed.
-We assign a large language model a vector of trait intensities---a type vector---and then ask it to choose actions across settings in which we observe human choices.
-For instance, the type vector $(2,4)$ could correspond to ``You are a player characterized by the following profile: Altruism: 2 out of 5, Risk Aversion: 4 out of 5,'' after which it is asked to make choices.
-We can then vary the traits (e.g., Altruism, Fairness, Trust, $\dots$) and values (e.g., 1--5) to minimize distance to human choices.
-We illustrate the method by applying it to model 119,147 decisions made by 78,657 subjects from more than 35 countries across 10 classic economic game roles.
-We find that human behavior can be closely matched using three dimensions: Risk Aversion, Strategic Sophistication, and Trust.
-The type vectors needed to fit individuals across games cluster into fewer than a dozen groups, with substantial variation in fit across subjects.
-Furthermore, the individual type vectors can predict behavior in held-out games with different rules and available actions.
-This provides further evidence that human behavior across diverse settings can be captured by low-dimensional, interpretable models.
-The method's easy generalizability opens the possibility of building and testing parsimonious models of human behavior across any setting describable in natural language.
-\end{singlespace}
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Preliminary Abstract (subject to change):}
+%Preference optimization for multimodal foundation models typically relies on external judgment, such as human annotations, model-based scoring, or task-specific supervision. We introduce structural-neighbor preference learning, a self-supervised method based on a simple principle: structurally similar inputs should receive similar descriptions. For each image in a data set of interest, we identify others with similar underlying patterns---for example, charts with similar trends and fluctuations---and collect the model's descriptions of the image and its neighbors. We rank these candidate descriptions by how much they agree with descriptions of similar images and disagree with those of dissimilar images, selecting the highest- and lowest-ranked candidates as preferred and rejected responses. We apply this method to DPO on Qwen2-VL-7B and Gemma-3-4B, testing across financial price paths, electrocardiograms, and seismic traces. We find the preference signals our approach learns transfer zero-shot to held-out tasks: relative to the supervised finetuned baseline, the detection of large price moves increases by 31\%, crash-risk prediction by 14\%, electrocardiogram abnormality detection by 10\%, and seismic event detection by 3.3\%. Our method also outperforms image conditioned, self-rewarding, and external-judge preference baselines, and remains effective when similarity between inputs is determined from image-derived representations rather than the underlying signal. We also observe improvements on other types of images, including histograms, scatter plots, and natural images.
+%\end{singlespace}
 
-{\bf Self-Supervised Preference Learning for Multimodal Foundation Models}\\
-(Akshata Tiwari\footnotemark[\value{footnote}], Jillian Ross, \textbf{Benjamin S. Manning}, \& Andrew Lo)\\
-\textit{Under Review}
+\section{\sc Peer- Reviewed Publications}
+\setcounter{cvpaper}{0}
 
-\begin{singlespace}
-\footnotesize
-\textbf{Preliminary Abstract (subject to change):}
-Preference optimization for multimodal foundation models typically relies on external judgment, such as human annotations, model-based scoring, or task-specific supervision.
-We introduce structural-neighbor preference learning, a self-supervised method based on a simple principle: structurally similar inputs should receive similar descriptions.
-For each image in a data set of interest, we identify others with similar underlying patterns---for example, charts with similar trends and fluctuations---and collect the model's descriptions of the image and its neighbors.
-We rank these candidate descriptions by how much they agree with descriptions of similar images and disagree with those of dissimilar images, selecting the highest- and lowest-ranked candidates as preferred and rejected responses.
-We apply this method to DPO on Qwen2-VL-7B and Gemma-3-4B, testing across financial price paths, electrocardiograms, and seismic traces.
-We find the preference signals our approach learns transfer zero-shot to held-out tasks: relative to the supervised finetuned baseline, the detection of large price moves increases by 31\%, crash-risk prediction by 14\%, electrocardiogram abnormality detection by 10\%, and seismic event detection by 3.3\%.
-Our method also outperforms image conditioned, self-rewarding, and external-judge preference baselines, and remains effective when similarity between inputs is determined from image-derived representations rather than the underlying signal.
-We also observe improvements on other types of images, including histograms, scatter plots, and natural images.
-\end{singlespace}
+\paperentry \href{https://benjaminmanning.com/files/homo_silicus.pdf}{\bf Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?} John Horton\footnotemark[\value{footnote}], Apostolos Filippas\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}].\\
+\textit{The Review of Economics and Statistics, Conditionally Accepted}
+\vspace{0.25cm}
+\begin{itemize}[label=\ding{226}, itemsep=0pt, parsep=0pt, topsep=0pt]
+\item Extended abstract \textit{ACM Conference on Economics \& Computation (EC '24)}
+\end{itemize}
+\vspace{-0.25cm}
+
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%We argue that newly-developed large language models (LLMs), because of how they are trained and designed, are implicit computational models of humans---a \emph{Homo silicus}. LLMs can be used like economists use \emph{Homo economicus}: they can be given endowments, information, preferences, and so on, and then their behavior can be explored in scenarios via simulation. Experiments using this approach, derived from Charness and Rabin (2002), Kahneman et al. (1986), Samuelson and Zeckhauser (1988), Oprea (2024b), and Horton (2025), show qualitatively similar results to the original, and when they differ, it is often generative for future research. We discuss potential applications, conceptual issues, and why this approach can inform the study of humans.
+%\end{singlespace}
+
+\paperentry \href{https://pubsonline.informs.org/doi/full/10.1287/isre.2025.2029}{\bf Prompt Adaptation as a Dynamic Complement in Generative AI Systems}. Eaman Jahani\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}, Joe Zhang, Hong-Yi TuYe, Mohammed Alsobay, Christos Nicolaides, Siddharth Suri, \& David Holtz.\\
+\textit{Information Systems Research, 2026}
+
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%As generative AI systems rapidly improve, a key question emerges: how do users adapt to these changes, and when does such adaptation matter for realizing performance gains? Drawing on theories of dynamic capabilities and IT complements, we study \textit{prompt adaptation}---how users adjust their inputs in response to evolving model behavior---using a common experimental design applied to two preregistered tasks with 3,750 total participants who submitted nearly 37,000 prompts. We show that the importance of prompt adaptation depends critically on task structure. In a task with fixed evaluation criteria and an unambiguous goal, user prompt adaptation accounts for roughly half of the performance gains from a model upgrade. In contrast, in an open-ended creative task where the space of acceptable outputs is effectively unbounded and quality is subjective, performance improvements are driven primarily by model capability; prompt adaptation plays a limited role. We further show that automated prompt rewriting cannot generally substitute for human adaptation: when aligned with task objectives, it can modestly improve performance, but when misaligned, it can actively undermine the gains from model improvements. Together, these findings position prompt adaptation as a dynamic complement whose importance depends on task structure and system design, and suggest that without it, a substantial share of the economic value created by advances in generative models may go unrealized.
+%\end{singlespace}
+
+\paperentry \href{https://www.pnas.org/doi/10.1073/pnas.2418616122}{\bf National Megastudy Shows that Email Nudges to Elementary School Teachers Boost Student Math Achievement, Particularly When Personalized}. Angela Duckworth\footnotemark[\value{footnote}], Katherine Milkman, ... \textbf{Benjamin S. Manning}, ..., \& 26 others.\\
+\textit{Proceedings of the National Academy of Sciences, 2025}
+%
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%In response to the alarming recent decline in US math achievement, we conducted a national megastudy in which 140,461 elementary school teachers who collectively taught 2,992,027 students were randomly assigned to receive a variety of behaviorally informed email nudges aimed at improving students' progress in math. Specifically, we partnered with the nonprofit educational platform Zearn Math to compare the impact of 15 different interventions with a reminder-only megastudy control condition. All 16 conditions entailed weekly emails delivered to teachers over 4-wk in the fall of 2021. The best-performing intervention, which encouraged teachers to log into Zearn Math for an updated report on how their students were doing that week, produced a 5.06\% increase in students' math progress (3.30\% after accounting for the winner's curse). In exploratory analyses, teachers who received any behaviorally informed email nudge (vs. a reminder-only megastudy control) saw their students' math progress boosted by an average of 1.89\% during the 4-wk intervention period; emails referencing personalized data (i.e., classroom-specific statistics) outperformed emails that did not by 2.26\%. While small in size, these intervention effects were consistent across school socioeconomic status and school type (public, private, etc.) and, further, persisted in the 8-wk post-intervention period. Collectively, these findings underscore both how difficult it is to change behavior and the need for large-scale, rigorous, empirical research of the sort undertaken in this megastudy.
+%\end{singlespace}
+
+\paperentry \href{https://journals.sagepub.com/doi/full/10.1177/09637214241268222}{\bf Effect Size Magnification: No Variable is as Important as the One You're Thinking About---While You're Thinking About It}. Linnea Gandhi\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}, \& Angela Duckworth.\\
+\textit{Current Directions in Psychological Science, 2024}
+\vspace{0.25cm}
+\begin{itemize}[label=\ding{226}, itemsep=0pt, parsep=0pt, topsep=0pt]
+\item 2024 Top 10 most downloaded Association for Psychological Science (APS) articles
+\end{itemize}
+\vspace{-0.25cm}
+
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%The goal of psychological science is to discover truths about human nature, and the typical form of empirical insights is a simple statement of the form x relates to y. We suggest that such ``one-liners'' imply much larger x-y relationships than those we typically study. Given the multitude of factors that compete and interact to influence any human outcome, small effect sizes should not surprise us. And yet they do---as evidenced by the persistent and systematic underpowering of research studies in psychological science. We suggest an explanation. Effect size magnification is the tendency to exaggerate the importance of the variable under investigation because of the momentary neglect of others. Although problematic, this attentional focus serves a purpose akin to that of the eye's fovea. We see a particular x-y relationship with greater acuity when it is the center of our attention. Debiasing remedies are not straightforward, but we recommend (a) recalibrating expectations about the effect sizes we study, (b) proactively exploring moderators and boundary conditions, and (c) periodically toggling our focus from the x variable we happen to study to the non-x variables we do not.
+%\end{singlespace}
+
+\section{\sc Refereed Conference Proceedings }
+\setcounter{cvpaper}{0}
+
+\paperentry \href{https://dl.acm.org/doi/10.1145/3742413.3789078}{\bf Strategic Tradeoffs Between Humans and AI in Multi-Agent Bargaining}. Crystal Qian\footnotemark[\value{footnote}], Kehang Zhu\footnotemark[\value{footnote}], John Horton, \textbf{Benjamin S. Manning}, Vivian Tsai, James Wexler, \& Nithum Thain.\\
+\textit{ACM Conference on Intelligent User Interfaces (IUI), 2026}
+%
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%Markets increasingly accommodate large language models (LLMs) as autonomous decision-making agents. As this transition occurs, it becomes critical to evaluate how these agents behave relative to their human and task-specific statistical predecessors. In this work, we present results from an empirical study comparing humans (N=216), multiple frontier LLMs, and customized Bayesian agents in dynamic multi-player bargaining games under identical conditions. Bayesian agents extract the highest surplus with aggressive trade proposals that are frequently rejected. Humans and LLMs achieve comparable aggregate surplus within their groups, but exhibit different trading strategies. LLMs favor conservative, concessionary proposals that are usually accepted by other LLMs, while humans propose trades that are consistent with fairness norms but are more likely to be rejected. These findings highlight that performance parity---a common benchmark in agent evaluation---can mask substantive procedural differences in how LLMs behave in complex multi-agent interactions.
+%\end{singlespace}
+
+\section{\sc Book\\Chapters}
+\setcounter{cvpaper}{0}
+\paperentry \href{https://www.nber.org/books-and-chapters/economics-transformative-ai/coasean-singularity-demand-supply-and-market-design-ai-agents}{\bf The Coasean Singularity? Demand, Supply, and Market Design with AI Agents}. Peyman Shahidi\footnotemark[\value{footnote}], Gili Rusak\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Andrey Fradkin\footnotemark[\value{footnote}], \& John Horton\footnotemark[\value{footnote}].\\
+\textit{Chapter 6: The Economics of Transformative AI, University of Chicago Press, 2026}
+
+%\begin{singlespace}
+%\footnotesize
+%\textbf{Abstract:}
+%AI agents---autonomous systems that perceive, reason, and act on behalf of human principals---are poised to transform digital markets by dramatically reducing transaction costs. This chapter evaluates the economic implications of this transition, adopting a consumer-oriented view of agents as market participants that can search, negotiate, and transact directly. From the demand side, agent adoption reflects derived demand: users trade off decision quality against effort reduction, with outcomes mediated by agent capability and task context. On the supply side, firms will design, integrate, and monetize agents, with outcomes hinging on whether agents operate within or across platforms. At the market level, agents create efficiency gains from lower search, communication, and contracting costs, but also introduce frictions such as congestion and price obfuscation. By lowering the costs of preference elicitation, contract enforcement, and identity verification, agents expand the feasible set of market designs but also raise novel regulatory challenges. While the net welfare effects remain an empirical question, the rapid onset of AI-mediated transactions presents a unique opportunity for economic research to inform real-world policy and market design.
+%\end{singlespace}
 
 
 
 \section{\sc Selected Work in Progress}
+\setcounter{cvpaper}{0}
 
 
-{\bf When Stated, Revealed, and Normative Preferences Diverge: Experimental Evidence from Personalized News Feeds}\\
-(\textbf{Benjamin S. Manning}\footnotemark[\value{footnote}] \& Alex Moehring\footnotemark[\value{footnote}])
+\paperentry {\bf When Stated, Revealed, and Normative Preferences Diverge: Experimental Evidence from Personalized News Feeds}. \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}] \& Alex Moehring\footnotemark[\value{footnote}].
 
-{\bf Taste-as-Program: Scalable Preference Elicitation with AI}\\
-(Gili Rusak\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], \& John J. Horton)
+\paperentry {\bf Taste-as-Program: Scalable Preference Elicitation with AI}. Gili Rusak\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], \& John Horton.
 
-% \begin{singlespace}
-% \footnotesize
-% \textbf{Abstract: }Many economic mechanisms require detailed information about individuals' preferences. 
-% Preference elicitation, however, is costly: individuals may under-report when evaluating many alternatives.
-% We document this pattern in an online labor market experiment, showing that workers' self-reported rankings over job opportunities fail to capture true preferences as the option set grows.
-% While ranking costs grow with the number of jobs, the costs to those workers of expressing \emph{how} they choose jobs---what we call ``tastes''---do not.
-% Taste descriptions, which specify what to prioritize, which tradeoffs matter, and so on, can function as ``programs'' for generating preferences over arbitrarily many options. 
-% We show that an AI can execute these programs at scale.
-% The same workers write descriptions of their tastes, and a language model ranks the same job opportunities on their behalf.
-% These AI-inferred preferences remain accurate as choice sets grow, including for jobs workers have never seen.
-% Indeed, we estimate that AI is more accurate than the workers when ranking as few as 17 jobs.
-% In market simulations, participants prefer matches from mechanisms facilitated by AI-inferred preferences over those using their own rankings.
-% These findings suggest that AI can enable market designs in settings where direct preference elicitation is prohibitively costly.
-% \end{singlespace}
+\paperentry {\bf Mass In Silico Replication of Social Science Experiments}. Jacob Snyder\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], John Horton\footnotemark[\value{footnote}], \& Abhishek Nagaraj\footnotemark[\value{footnote}].
 
-{\bf Mass In Silico Replication of Social Science Experiments}\\
-(Jacob Snyder\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], John J. Horton\footnotemark[\value{footnote}], \& Abhishek Nagaraj\footnotemark[\value{footnote}])
+\paperentry {\bf What Causes Price Bubbles? Theory and Evidence from Simulations and the Lab}. Cady Ngo\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Christopher Avery\footnotemark[\value{footnote}], \& Colin Camerer\footnotemark[\value{footnote}].
 
-{\bf What Causes Price Bubbles? Theory and Evidence from Simulations and the Lab}\\
-(Cady Ngo\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Christopher Avery\footnotemark[\value{footnote}], \& Colin Camerer\footnotemark[\value{footnote}])
-
-\section{\sc Peer- Reviewed Publications}
-
-\href{https://benjaminmanning.com/files/homo_silicus.pdf}{\bf Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?}\\
-(John J. Horton\footnotemark[\value{footnote}], Apostolos Filippas\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}])\\
-\textit{The Review of Economics and Statistics,} Conditionally Accepted
-\vspace{0.25cm}
-\begin{itemize}
-\item Extended abstract at \textit{ACM Conference on Economics \& Computation (EC '24)}
-\end{itemize}
-\vspace{-0.25cm}
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-We argue that newly-developed large language models (LLMs), because of how they are trained and designed, are implicit computational models of humans---a \emph{Homo silicus}.
-LLMs can be used like economists use \emph{Homo economicus}: they can be given endowments, information, preferences, and so on, and then their behavior can be explored in scenarios via simulation.
-Experiments using this approach, derived from Charness and Rabin (2002), Kahneman et al. (1986), Samuelson and Zeckhauser (1988), Oprea (2024b), and Horton (2025), show qualitatively similar results to the original, and when they differ, it is often generative for future research.
-We discuss potential applications, conceptual issues, and why this approach can inform the study of humans.
-\end{singlespace}
-
-\href{https://pubsonline.informs.org/doi/full/10.1287/isre.2025.2029}{\bf Prompt Adaptation as a Dynamic Complement in Generative AI Systems}\\
-(Eaman Jahani\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}, Joe Zhang, Hong-Yi TuYe, Mohammed Alsobay, Christos Nicolaides, Siddharth Suri, \& David Holtz)\\
-\textit{Information Systems Research,} 2026
-\vspace{0.25cm}
-\begin{itemize}
-\item Media: \href{https://marginalrevolution.com/marginalrevolution/2025/08/monday-assorted-links-522.html}{Marginal Revolution}, \href{https://mitsloan.mit.edu/ideas-made-to-matter/study-generative-ai-results-depend-user-prompts-much-models}{MIT Ideas Made to Matter}, \href{https://business.columbia.edu/insights/better-ai-doesnt-always-mean-better-outcomes}{Columbia Business School Insights}
-\end{itemize}
-\vspace{-0.25cm}
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-As generative AI systems rapidly improve, a key question emerges: how do users adapt to these changes, and when does such adaptation matter for realizing performance gains? Drawing on theories of dynamic capabilities and IT complements, we study \textit{prompt adaptation}---how users adjust their inputs in response to evolving model behavior---using a common experimental design applied to two preregistered tasks with 3,750 total participants who submitted nearly 37,000 prompts. We show that the importance of prompt adaptation depends critically on task structure. In a task with fixed evaluation criteria and an unambiguous goal, user prompt adaptation accounts for roughly half of the performance gains from a model upgrade. In contrast, in an open-ended creative task where the space of acceptable outputs is effectively unbounded and quality is subjective, performance improvements are driven primarily by model capability; prompt adaptation plays a limited role. We further show that automated prompt rewriting cannot generally substitute for human adaptation: when aligned with task objectives, it can modestly improve performance, but when misaligned, it can actively undermine the gains from model improvements. Together, these findings position prompt adaptation as a dynamic complement whose importance depends on task structure and system design, and suggest that without it, a substantial share of the economic value created by advances in generative models may go unrealized.
-\end{singlespace}
-
-
-\href{https://www.pnas.org/doi/10.1073/pnas.2418616122}{\bf National Megastudy Shows that Email Nudges to Elementary School Teachers Boost Student Math Achievement, Particularly When Personalized}\\
-(Angela Duckworth\footnotemark[\value{footnote}], Katherine Milkman, ... \textbf{Benjamin S. Manning}, ..., \& 26 others)\\
-\textit{Proceedings of the National Academy of Sciences,} 2025
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-In response to the alarming recent decline in US math achievement, we conducted a national megastudy in which 140,461 elementary school teachers who collectively taught 2,992,027 students were randomly assigned to receive a variety of behaviorally informed email nudges aimed at improving students' progress in math. Specifically, we partnered with the nonprofit educational platform Zearn Math to compare the impact of 15 different interventions with a reminder-only megastudy control condition. All 16 conditions entailed weekly emails delivered to teachers over 4-wk in the fall of 2021. The best-performing intervention, which encouraged teachers to log into Zearn Math for an updated report on how their students were doing that week, produced a 5.06\% increase in students' math progress (3.30\% after accounting for the winner's curse). In exploratory analyses, teachers who received any behaviorally informed email nudge (vs. a reminder-only megastudy control) saw their students' math progress boosted by an average of 1.89\% during the 4-wk intervention period; emails referencing personalized data (i.e., classroom-specific statistics) outperformed emails that did not by 2.26\%. While small in size, these intervention effects were consistent across school socioeconomic status and school type (public, private, etc.) and, further, persisted in the 8-wk post-intervention period. Collectively, these findings underscore both how difficult it is to change behavior and the need for large-scale, rigorous, empirical research of the sort undertaken in this megastudy.
-\end{singlespace}
-
-\href{https://journals.sagepub.com/doi/full/10.1177/09637214241268222}{\bf Effect Size Magnification: No Variable is as Important as the One You're Thinking About---While You're Thinking About It}\\
-(Linnea Gandhi\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}, \& Angela Duckworth)\\
-\textit{Current Directions in Psychological Science,} 2024
-\vspace{0.25cm}
-\begin{itemize}
-\item Top 10 most downloaded Association for Psychological Science (APS) journal articles in 2024
-\item Media: \href{https://podcasts.apple.com/us/podcast/2024-in-review-10-most-popular-articles-from-aps-journals/id1533660085?i=1000683292869}{Under the Cortex}
-\end{itemize}
-\vspace{-0.25cm}
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-The goal of psychological science is to discover truths about human nature, and the typical form of empirical insights is a simple statement of the form x relates to y. We suggest that such ``one-liners'' imply much larger x-y relationships than those we typically study. Given the multitude of factors that compete and interact to influence any human outcome, small effect sizes should not surprise us. And yet they do---as evidenced by the persistent and systematic underpowering of research studies in psychological science. We suggest an explanation. Effect size magnification is the tendency to exaggerate the importance of the variable under investigation because of the momentary neglect of others. Although problematic, this attentional focus serves a purpose akin to that of the eye's fovea. We see a particular x-y relationship with greater acuity when it is the center of our attention. Debiasing remedies are not straightforward, but we recommend (a) recalibrating expectations about the effect sizes we study, (b) proactively exploring moderators and boundary conditions, and (c) periodically toggling our focus from the x variable we happen to study to the non-x variables we do not.
-\end{singlespace}
-
-\section{\sc Refereed Conference Proceedings }
-
-\href{https://dl.acm.org/doi/10.1145/3742413.3789078}{\bf Strategic Tradeoffs Between Humans and AI in Multi-Agent Bargaining}\\
-(Crystal Qian\footnotemark[\value{footnote}], Kehang Zhu\footnotemark[\value{footnote}], John J. Horton, \textbf{Benjamin S. Manning}, Vivian Tsai, James Wexler, \& Nithum Thain)\\
-\textit{ACM Conference on Intelligent User Interfaces (IUI), 2026}
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-Markets increasingly accommodate large language models (LLMs) as autonomous decision-making agents. As this transition occurs, it becomes critical to evaluate how these agents behave relative to their human and task-specific statistical predecessors. In this work, we present results from an empirical study comparing humans (N=216), multiple frontier LLMs, and customized Bayesian agents in dynamic multi-player bargaining games under identical conditions. Bayesian agents extract the highest surplus with aggressive trade proposals that are frequently rejected. Humans and LLMs achieve comparable aggregate surplus within their groups, but exhibit different trading strategies. LLMs favor conservative, concessionary proposals that are usually accepted by other LLMs, while humans propose trades that are consistent with fairness norms but are more likely to be rejected. These findings highlight that performance parity---a common benchmark in agent evaluation---can mask substantive procedural differences in how LLMs behave in complex multi-agent interactions.
-\end{singlespace}
-
-\section{\sc Book\\Chapters}
-\href{https://www.nber.org/books-and-chapters/economics-transformative-ai/coasean-singularity-demand-supply-and-market-design-ai-agents}{\bf The Coasean Singularity? Demand, Supply, and Market Design with AI Agents}\\
-(Peyman Shahidi\footnotemark[\value{footnote}], Gili Rusak\footnotemark[\value{footnote}], \textbf{Benjamin S. Manning}\footnotemark[\value{footnote}], Andrey Fradkin\footnotemark[\value{footnote}], \& John J. Horton\footnotemark[\value{footnote}])\\
-Chapter 6 in \textit{The Economics of Transformative AI,} University of Chicago Press, 2026
-\vspace{0.25cm}
-\begin{itemize}
-\item Media: \href{https://www.economist.com/finance-and-economics/2026/12/17/ai-will-redraw-the-boundaries-of-companies}{The Economist}, \href{https://www.washingtonpost.com/business/2026/12/21/hate-buying-car-maybe-ai-can-do-it-you/}{The Washington Post}, \href{https://marginalrevolution.com/marginalrevolution/2025/10/will-there-be-a-coasean-singularity.html}{Marginal Revolution}, \href{https://ide.mit.edu/insights/how-ai-agents-for-commerce-could-shape-future-markets/}{MIT Initiative on the Digital Economy}
-\end{itemize}
-\vspace{-0.25cm}
-
-
-\begin{singlespace}
-\footnotesize
-\textbf{Abstract:}
-AI agents---autonomous systems that perceive, reason, and act on behalf of human principals---are poised to transform digital markets by dramatically reducing transaction costs. This chapter evaluates the economic implications of this transition, adopting a consumer-oriented view of agents as market participants that can search, negotiate, and transact directly. From the demand side, agent adoption reflects derived demand: users trade off decision quality against effort reduction, with outcomes mediated by agent capability and task context. On the supply side, firms will design, integrate, and monetize agents, with outcomes hinging on whether agents operate within or across platforms. At the market level, agents create efficiency gains from lower search, communication, and contracting costs, but also introduce frictions such as congestion and price obfuscation. By lowering the costs of preference elicitation, contract enforcement, and identity verification, agents expand the feasible set of market designs but also raise novel regulatory challenges. While the net welfare effects remain an empirical question, the rapid onset of AI-mediated transactions presents a unique opportunity for economic research to inform real-world policy and market design.
-\end{singlespace}
 
 \section{\sc Teaching}
+\enlargethispage{\baselineskip}
 \textit{BUSN 38802}: Managerial Decision Making; \textbf{TA for Richard Thaler}, University of Chicago---Booth London Campus, Fall 2024 (Rating: 4.7/5.0)
 
 \textit{API-101Z}: Markets and Failures; \textbf{TA for Christopher Avery}---Harvard University, Fall 2024 (Rating: 4.6/5.0)
 
 \textit{API-101Z}: Markets and Failures; \textbf{TA for Christopher Avery}---Harvard University, Fall 2023 (Rating: 4.3/5.0)
 
-\section{\sc Guest Lectures}
-\textit{MIT 14.13}: Psychology and Economics; \textbf{Benjamin Enke}---MIT (2026)
+% \section{\sc Guest Lectures}
+% \textit{MIT 14.13}: Psychology and Economics; \textbf{Benjamin Enke}---MIT (2026)
 
-\textit{API-101Z}: Markets and Failures; \textbf{Christopher Avery}---Harvard University (2025, 2026) 
+% \textit{API-101Z}: Markets and Failures; \textbf{Christopher Avery}---Harvard University (2025, 2026)
 
-\textit{QSTBA 830}: Business Experimentation and Causal Methods; \textbf{Andrey Fradkin}---Boston University (2025)
+% \textit{QSTBA 830}: Business Experimentation and Causal Methods; \textbf{Andrey Fradkin}---Boston University (2025)
 
 \section{\sc Affiliations}
 MIT Initiative on the Digital Economy, Heterodox Academy
@@ -308,7 +238,7 @@ MIT Initiative on the Digital Economy, Heterodox Academy
 
 \section{\sc Invited Seminars}
 \textbf{2027 (Includes scheduled talks):} 
-University of North Dakota (Real Estate, Economics \& Finance).\vspace{2mm}\\
+University of North Dakota (Real Estate, Economics \& Finance)\vspace{2mm}\\
 \textbf{2026:} 
 LSE (Centre for Philosophy of Natural and Social Science);
 University of Connecticut (Operations \& Information Management);
@@ -317,9 +247,12 @@ Chapman University (Business and Economics)\vspace{2mm}\\
 Dartmouth College (Economics);
 Instacart Economics Team\vspace{2mm}\\
 \textbf{2024:}
-Instacart Economics Team
+Instacart Economics Team\vspace{2mm}\\
+\textbf{2023:}
+MIT CSAIL (FutureTech)
 
 \section{\sc Conference Presentations}
+\enlargethispage{1.5\baselineskip}
 \textbf{2027 (Includes scheduled talks):}
 AI in Management (AIM) Conference;
 AEA Annual Meeting.\vspace{2mm}\\
@@ -355,10 +288,28 @@ Statistical Conference in E-Commerce Research (SCECR);
 Wharton AI and the Future of Work Conference; 
 Microsoft Research AI, Cognition, and the Economy Workshop; 
 Measuring Development: AI, the Next Generation at the World Bank. 
-\vspace{2mm}\\
-\textbf{2023:} MIT Computer Science and AI Lab (CSAIL) (FutureTech)
 
+\section{\sc Selected\\Press\\Coverage}
+\textbf{Print:}
+\begin{itemize}[label=\ding{226}, itemsep=2pt, parsep=0pt, topsep=3pt]
+\item \href{https://www.washingtonpost.com/business/2026/12/21/hate-buying-car-maybe-ai-can-do-it-you/}{``This could be the future of car buying.''} \textit{The Washington Post}. December 21, 2026.
+\item \href{https://www.economist.com/finance-and-economics/2026/12/17/ai-will-redraw-the-boundaries-of-companies}{``AI will redraw the boundaries of companies.''} \textit{The Economist}. December 17, 2026.
+\item \href{https://www.rhsmith.umd.edu/research/prompting-dead}{``Is Prompting Dead?''} \textit{University of Maryland, Robert H. Smith School of Business}. November 13, 2026.
+\item \href{https://business.columbia.edu/insights/better-ai-doesnt-always-mean-better-outcomes}{``Why better AI doesn't always mean better outcomes.''} \textit{Columbia Business School Insights}. June 11, 2026.
+\item \href{https://ide.mit.edu/insights/how-ai-agents-for-commerce-could-shape-future-markets/}{``How AI Agents for Commerce Could Shape Future Markets.''} \textit{MIT Initiative on the Digital Economy}. May 13, 2026.
+\item \href{https://news.mit.edu/2025/benjamin-manning-how-ai-will-shape-future-work-1201}{``Exploring how AI will shape the future of work.''} \textit{MIT News}. December 1, 2025.
+\item \href{https://marginalrevolution.com/marginalrevolution/2025/10/will-there-be-a-coasean-singularity.html}{``Will there be a Coasean singularity?''} \textit{Marginal Revolution}. October 22, 2025.
+\item \href{https://marginalrevolution.com/marginalrevolution/2025/09/pathbreaking-paper-on-ai-simulations-of-human-behavior.html}{``Pathbreaking paper on AI simulations of human behavior.''} \textit{Marginal Revolution}. September 3, 2025.
+\item \href{https://mitsloan.mit.edu/ideas-made-to-matter/study-generative-ai-results-depend-user-prompts-much-models}{``Study: Generative AI results depend on user prompts as much as models.''} \textit{MIT Sloan Ideas Made to Matter}. August 4, 2025.
+\item \href{https://www.oneusefulthing.org/p/four-singularities-for-research}{``Four Singularities for Research.''} \textit{One Useful Thing}. May 26, 2024.
+\item \href{https://marginalrevolution.com/marginalrevolution/2024/03/its-happening-economic-science-edition.html}{``It's happening, economic science edition.''} \textit{Marginal Revolution}. March 10, 2024.
+\end{itemize}
 
+\textbf{Audio:}
+\begin{itemize}[label=\ding{226}, itemsep=2pt, parsep=0pt, topsep=3pt]
+\item \href{https://podcasts.apple.com/us/podcast/2024-in-review-10-most-popular-articles-from-aps-journals/id1533660085?i=1000683292869}{``2024 in Review: 10 Most Popular Articles from APS Journals.''} \textit{Under the Cortex, Association for Psychological Science}. January 9, 2025.
+\item \href{https://podcasts.apple.com/us/podcast/unmasking-ai-ben-manning/id1303870112?i=1000662260249}{``Unmasking AI \textbar{} Ben Manning.''} \textit{Behavioral Grooves Podcast}. July 15, 2024.
+\end{itemize}
 
 \section{\sc Employment}
 \textbf{University of Pennsylvania} \hfill 2021 - 2022 \\
