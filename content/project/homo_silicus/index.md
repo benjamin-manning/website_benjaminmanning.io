@@ -1,8 +1,7 @@
 ---
 title: "Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?"
 Summary: With John J. Horton and Apostolos Filippas. <br>
- Conditionally accepted at the **Review of Economics and Statistics**. <br>
- Extended abstract at the **ACM Conference on Economics & Computation (EC '24)**.
+ Conditionally accepted at the **Review of Economics and Statistics**.
 # summary: asdf
 
 abstract: |

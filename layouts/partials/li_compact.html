@@ -22,8 +22,17 @@
 
 {{/* Get summary. */}}
 {{ $summary := "" }}
+{{ $coauthors := "" }}
 {{ if $item.Params.summary }}
-  {{ $summary = $item.Params.summary | markdownify | emojify }}
+  {{ $text := strings.TrimSpace $item.Params.summary }}
+  {{/* Project summaries start with a byline, followed by optional publication details. */}}
+  {{ if and (eq $item.Type "project") (findRE "^[Ww]ith " $text) }}
+    {{ $byline := index (split $text "<br>") 0 }}
+    {{ $coauthors = $byline | replaceRE "^[Ww]ith " "" | strings.TrimSpace | strings.TrimSuffix "." }}
+    {{ $coauthors = $coauthors | replaceRE " [A-Z][.] " " " }}
+    {{ $text = $text | strings.TrimPrefix $byline | strings.TrimPrefix "<br>" | strings.TrimSpace }}
+  {{ end }}
+  {{ $summary = $text | markdownify | emojify }}
 {{ else if $item.Summary }}
   {{ $summary = $item.Summary }}
 {{ end }}
@@ -33,6 +42,7 @@
 
     <h3 class="article-title mb-0 mt-0">
       {{ if $item.Params.nolink }}{{ $item.Title }}{{ else }}<a href="{{$link}}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a>{{ end }}
+      {{ with $coauthors }}<span class="article-style paper-coauthors">(with&nbsp;{{ . }})</span>{{ end }}
     </h3>
 
     {{ with $summary }}
